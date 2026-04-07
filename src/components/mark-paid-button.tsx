@@ -22,7 +22,7 @@ export default function MarkPaidButton({ invoiceId }: { invoiceId: string }) {
     <button
       onClick={handleClick}
       disabled={loading}
-      className="text-xs text-green-700 border border-green-300 bg-green-50 rounded-md px-2.5 py-1 hover:bg-green-100 disabled:opacity-50 disabled:cursor-not-allowed"
+      className="text-xs text-gray-400 border border-gray-200 rounded-md px-2.5 py-1 hover:text-gray-700 hover:border-gray-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {loading ? 'Saving…' : 'Mark paid'}
     </button>

@@ -33,9 +33,9 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="min-h-screen flex items-center justify-center px-6 bg-[#FAFAF9]">
         <div className="text-center">
-          <h2 className="text-xl font-semibold mb-2">Check your email</h2>
+          <h2 className="font-serif text-2xl font-bold tracking-tight text-[#111111] mb-2">Check your email</h2>
           <p className="text-gray-500 text-sm">We sent a confirmation link. Redirecting to login…</p>
         </div>
       </div>
@@ -43,30 +43,32 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-6 bg-[#FAFAF9]">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-center mb-2">InvoiceFollowup</h1>
-        <p className="text-center text-gray-500 mb-8 text-sm">Create your account</p>
+        <h1 className="font-serif text-3xl font-bold text-center tracking-tight text-[#111111]">
+          InvoiceFollowup
+        </h1>
+        <p className="text-center text-gray-500 text-sm mt-2 mb-10">Create your account</p>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="border border-gray-200 rounded-md p-6 space-y-5 bg-white">
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-2 text-sm">
+            <div className="border border-red-200 text-red-700 rounded-md px-4 py-3 text-sm bg-red-50">
               {error}
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="email">Email</label>
+            <label className="block text-sm text-gray-600 mb-1.5" htmlFor="email">Email</label>
             <input
               id="email"
               type="email"
               required
               value={email}
               onChange={e => setEmail(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="border border-gray-300 rounded-md px-3 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-black"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="password">Password</label>
+            <label className="block text-sm text-gray-600 mb-1.5" htmlFor="password">Password</label>
             <input
               id="password"
               type="password"
@@ -74,22 +76,22 @@ export default function RegisterPage() {
               minLength={8}
               value={password}
               onChange={e => setPassword(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="border border-gray-300 rounded-md px-3 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-black"
             />
-            <p className="text-xs text-gray-400 mt-1">Minimum 8 characters</p>
+            <p className="text-xs text-gray-400 mt-1.5">Minimum 8 characters</p>
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-black text-white rounded-md px-4 py-2 text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? 'Creating account…' : 'Create account'}
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-500 mt-4">
+        <p className="text-center text-sm text-gray-500 mt-5">
           Already have an account?{' '}
-          <Link href="/login" className="text-blue-600 hover:underline">
+          <Link href="/login" className="text-[#111111] underline">
             Sign in
           </Link>
         </p>

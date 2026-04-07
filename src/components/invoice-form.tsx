@@ -46,15 +46,15 @@ export default function InvoiceForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-2 text-sm">
+        <div className="border border-red-200 text-red-700 rounded-md px-4 py-3 text-sm bg-red-50">
           {error}
         </div>
       )}
 
       <div>
-        <label className="block text-sm font-medium mb-1" htmlFor="client_name">
+        <label className="block text-sm text-gray-600 mb-1.5" htmlFor="client_name">
           Client name
         </label>
         <input
@@ -64,12 +64,12 @@ export default function InvoiceForm() {
           placeholder="Acme Corp"
           value={form.client_name}
           onChange={e => update('client_name', e.target.value)}
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="border border-gray-300 rounded-md px-3 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-black"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1" htmlFor="client_email">
+        <label className="block text-sm text-gray-600 mb-1.5" htmlFor="client_email">
           Client email
         </label>
         <input
@@ -79,12 +79,12 @@ export default function InvoiceForm() {
           placeholder="billing@acme.com"
           value={form.client_email}
           onChange={e => update('client_email', e.target.value)}
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="border border-gray-300 rounded-md px-3 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-black"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1" htmlFor="amount">
+        <label className="block text-sm text-gray-600 mb-1.5" htmlFor="amount">
           Amount (USD)
         </label>
         <input
@@ -96,12 +96,12 @@ export default function InvoiceForm() {
           placeholder="1500.00"
           value={form.amount}
           onChange={e => update('amount', e.target.value)}
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="border border-gray-300 rounded-md px-3 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-black"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1" htmlFor="due_date">
+        <label className="block text-sm text-gray-600 mb-1.5" htmlFor="due_date">
           Due date
         </label>
         <input
@@ -110,14 +110,14 @@ export default function InvoiceForm() {
           required
           value={form.due_date}
           onChange={e => update('due_date', e.target.value)}
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="border border-gray-300 rounded-md px-3 py-2 w-full text-sm focus:outline-none focus:ring-1 focus:ring-black"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="bg-black text-white px-4 py-2 rounded-md text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {loading ? 'Creating…' : 'Create invoice'}
       </button>

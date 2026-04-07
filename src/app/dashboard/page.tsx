@@ -24,25 +24,25 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-start justify-between mb-10">
         <div>
-          <h1 className="text-xl font-bold">Invoices</h1>
-          <p className="text-sm text-gray-500 mt-0.5">
+          <h1 className="text-3xl font-bold tracking-tight">Invoices</h1>
+          <p className="text-sm text-gray-500 mt-1.5">
             {upcoming} upcoming &middot; {overdue} overdue &middot; {paid} paid
           </p>
         </div>
         <Link
           href="/dashboard/new"
-          className="bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-blue-700"
+          className="bg-black text-white px-4 py-2 rounded-md text-sm hover:opacity-90 transition-opacity"
         >
-          + New Invoice
+          New Invoice
         </Link>
       </div>
 
       {rows.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
+        <div className="py-16 text-center">
           <p className="text-gray-500 text-sm">No invoices yet.</p>
-          <Link href="/dashboard/new" className="text-blue-600 text-sm hover:underline mt-2 inline-block">
+          <Link href="/dashboard/new" className="text-sm text-[#111111] underline mt-2 inline-block">
             Create your first invoice
           </Link>
         </div>

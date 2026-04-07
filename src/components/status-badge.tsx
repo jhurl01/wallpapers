@@ -1,9 +1,9 @@
 import type { InvoiceStatus } from '@/types'
 
 const styles: Record<InvoiceStatus, string> = {
-  upcoming: 'bg-blue-100 text-blue-800',
-  overdue:  'bg-red-100 text-red-800',
-  paid:     'bg-green-100 text-green-800',
+  upcoming: 'text-gray-500',
+  overdue:  'text-red-600',
+  paid:     'text-green-600',
 }
 
 const labels: Record<InvoiceStatus, string> = {
@@ -14,7 +14,7 @@ const labels: Record<InvoiceStatus, string> = {
 
 export default function StatusBadge({ status }: { status: InvoiceStatus }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${styles[status]}`}>
+    <span className={`text-xs ${styles[status]}`}>
       {labels[status]}
     </span>
   )
