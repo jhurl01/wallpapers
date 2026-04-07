@@ -1,22 +1,27 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
+import { getUserProfile } from '@/lib/subscription'
 import InvoiceTable from '@/components/invoice-table'
-import type { Invoice } from '@/types'
+import type { Invoice, UserPlan } from '@/types'
 
 export const revalidate = 0
 
 export default async function DashboardPage() {
   const supabase = createClient()
-  const { data: invoices, error } = await supabase
-    .from('invoices')
-    .select('*')
-    .order('due_date', { ascending: true })
+  const [{ data: invoices, error }, profile] = await Promise.all([
+    supabase
+      .from('invoices')
+      .select('*')
+      .order('due_date', { ascending: true }),
+    getUserProfile(),
+  ])
 
   if (error) {
     console.error('Failed to fetch invoices:', error)
   }
 
   const rows = (invoices ?? []) as Invoice[]
+  const userPlan: UserPlan = profile?.plan ?? 'free'
 
   const upcoming = rows.filter(i => i.status === 'upcoming').length
   const overdue = rows.filter(i => i.status === 'overdue').length
@@ -31,12 +36,19 @@ export default async function DashboardPage() {
             {upcoming} upcoming &middot; {overdue} overdue &middot; {paid} paid
           </p>
         </div>
-        <Link
-          href="/dashboard/new"
-          className="bg-black text-white px-4 py-2 rounded-md text-sm hover:opacity-90 transition-opacity"
-        >
-          New Invoice
-        </Link>
+        <div className="flex items-center gap-3">
+          {userPlan === 'free' && (
+            <span className="text-xs text-gray-400 border border-gray-200 rounded px-2 py-1">
+              Free · 3 invoice limit
+            </span>
+          )}
+          <Link
+            href="/dashboard/new"
+            className="bg-black text-white px-4 py-2 rounded-md text-sm hover:opacity-90 transition-opacity"
+          >
+            New Invoice
+          </Link>
+        </div>
       </div>
 
       {rows.length === 0 ? (
@@ -47,7 +59,7 @@ export default async function DashboardPage() {
           </Link>
         </div>
       ) : (
-        <InvoiceTable invoices={rows} />
+        <InvoiceTable invoices={rows} userPlan={userPlan} />
       )}
     </div>
   )

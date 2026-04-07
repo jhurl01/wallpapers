@@ -35,7 +35,25 @@ export async function runFollowUpJob(): Promise<FollowUpResult> {
     throw new Error(`Failed to fetch invoices: ${fetchError.message}`)
   }
 
-  const rows = (invoices ?? []) as Invoice[]
+  // 3. Priority sending: fetch plans for all distinct user_ids in this batch,
+  //    then sort so pro user invoices are processed first.
+  const userIds = [...new Set((invoices ?? []).map(i => i.user_id))]
+
+  const { data: profiles } = userIds.length > 0
+    ? await supabase.from('profiles').select('id, plan').in('id', userIds)
+    : { data: [] }
+
+  const planMap = new Map<string, string>()
+  for (const p of profiles ?? []) {
+    planMap.set(p.id, p.plan)
+  }
+
+  const rows = ((invoices ?? []) as Invoice[]).sort((a, b) => {
+    const aPriority = planMap.get(a.user_id) === 'pro' ? 0 : 1
+    const bPriority = planMap.get(b.user_id) === 'pro' ? 0 : 1
+    return aPriority - bPriority
+  })
+
   const errors: string[] = []
   let sent = 0
 

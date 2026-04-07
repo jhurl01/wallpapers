@@ -31,6 +31,33 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Amount must be a positive number' }, { status: 400 })
   }
 
+  // --- Free tier limit check ---
+  // Count active (non-paid) invoices. RLS already scopes this to the current user.
+  const { count, error: countError } = await supabase
+    .from('invoices')
+    .select('id', { count: 'exact', head: true })
+    .neq('status', 'paid')
+
+  if (countError) {
+    return NextResponse.json({ error: 'Failed to verify invoice limit' }, { status: 500 })
+  }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('plan')
+    .eq('id', user.id)
+    .maybeSingle()
+
+  const plan = profile?.plan ?? 'free'
+
+  if (plan === 'free' && (count ?? 0) >= 3) {
+    return NextResponse.json(
+      { error: 'INVOICE_LIMIT_REACHED', message: 'Free plan is limited to 3 active invoices.' },
+      { status: 403 }
+    )
+  }
+  // --- End limit check ---
+
   const { data, error } = await supabase
     .from('invoices')
     .insert({ user_id: user.id, client_name, client_email, amount, due_date })

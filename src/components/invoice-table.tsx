@@ -1,19 +1,20 @@
 'use client'
 
 import { format } from 'date-fns'
-import type { Invoice } from '@/types'
+import type { Invoice, UserPlan } from '@/types'
 import StatusBadge from './status-badge'
 import MarkPaidButton from './mark-paid-button'
 
 interface Props {
   invoices: Invoice[]
+  userPlan: UserPlan
 }
 
 function formatCurrency(amount: number) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount)
 }
 
-export default function InvoiceTable({ invoices }: Props) {
+export default function InvoiceTable({ invoices, userPlan }: Props) {
   return (
     <div className="divide-y divide-gray-200">
       {invoices.map(invoice => (
@@ -34,7 +35,11 @@ export default function InvoiceTable({ invoices }: Props) {
               <StatusBadge status={invoice.status} />
             </div>
             {invoice.status !== 'paid' && (
-              <MarkPaidButton invoiceId={invoice.id} />
+              <MarkPaidButton
+                invoiceId={invoice.id}
+                userPlan={userPlan}
+                hadFollowUps={invoice.sent_offsets.length > 0}
+              />
             )}
           </div>
         </div>

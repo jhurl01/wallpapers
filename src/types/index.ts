@@ -24,3 +24,12 @@ export interface GeneratedEmail {
   subject: string
   bodyHtml: string
 }
+
+export type UserPlan = 'free' | 'pro'
+
+export interface UserProfile {
+  id: string
+  plan: UserPlan
+  stripe_customer_id: string | null
+  stripe_subscription_id: string | null
+}
